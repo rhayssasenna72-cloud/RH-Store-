@@ -1,0 +1,110 @@
+let carrinho = [];
+
+let produtos = {
+  blusas: [],
+  casacos: [],
+  bones: [],
+  meias: [],
+  sapatos: []
+};
+
+function mostrarCategoria(cat) {
+  const conteudo = document.getElementById("conteudo");
+  conteudo.innerHTML = `
+    <div class="grid">
+      ${produtos[cat].map(p => `
+        <div class="card">
+          <h3>${p.nome}</h3>
+          <p>R$ ${p.preco.toFixed(2)}</p>
+          <button onclick="addCarrinho('${p.nome}', ${p.preco})">Comprar</button>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function addCarrinho(nome, preco) {
+  carrinho.push({nome, preco});
+  atualizarCarrinho();
+}
+
+function atualizarCarrinho() {
+  const lista = document.getElementById("listaCarrinho");
+  const totalEl = document.getElementById("total");
+
+  let total = 0;
+  lista.innerHTML = "";
+
+  carrinho.forEach(item => {
+    total += item.preco;
+    lista.innerHTML += `<p>${item.nome} - R$ ${item.preco}</p>`;
+  });
+
+  totalEl.innerText = "Total: R$ " + total.toFixed(2);
+}
+
+function abrirCarrinho() {
+  document.getElementById("carrinho").classList.add("ativo");
+}
+
+function fecharCarrinho() {
+  document.getElementById("carrinho").classList.remove("ativo");
+}
+
+function pesquisarProduto() {
+  let termo = document.getElementById("pesquisa").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    let nome = card.querySelector("h3").innerText.toLowerCase();
+    card.style.display = nome.includes(termo) ? "block" : "none";
+  });
+}
+
+/* LOGIN */
+
+function login() {
+  if (
+    document.getElementById("email").value === "admin@rhstore.com" &&
+    document.getElementById("senha").value === "1234"
+  ) {
+    localStorage.setItem("logado", "true");
+    window.location.href = "admin.html";
+  } else {
+    document.getElementById("erro").innerText = "Login inválido";
+  }
+}
+
+function verificarLogin() {
+  if (localStorage.getItem("logado") !== "true") {
+    window.location.href = "login.html";
+  }
+}
+
+function logout() {
+  localStorage.removeItem("logado");
+  window.location.href = "index.html";
+}
+
+/* ADMIN */
+
+function adicionarProduto() {
+  let nome = document.getElementById("nomeProduto").value;
+  let preco = parseFloat(document.getElementById("precoProduto").value);
+  let categoria = document.getElementById("categoriaProduto").value;
+
+  produtos[categoria].push({nome, preco});
+  atualizarAdmin();
+}
+
+function atualizarAdmin() {
+  const lista = document.getElementById("listaAdmin");
+  lista.innerHTML = "";
+
+  Object.keys(produtos).forEach(cat => {
+    produtos[cat].forEach(p => {
+      lista.innerHTML += `<p>${p.nome} - R$ ${p.preco}</p>`;
+    });
+  });
+}
+

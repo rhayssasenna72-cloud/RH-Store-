@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>RH Store</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>RH STORE</h1>
+  <div>
+    <input type="text" id="pesquisa" placeholder="Pesquisar..." onkeyup="pesquisarProduto()">
+    <button onclick="abrirCarrinho()">🛒</button>
+    <button onclick="irLogin()">Admin</button>
+  </div>
+</header>
+
+<nav>
+  <button onclick="mostrarCategoria('blusas')">Blusas</button>
+  <button onclick="mostrarCategoria('casacos')">Casacos</button>
+  <button onclick="mostrarCategoria('bones')">Bonés</button>
+  <button onclick="mostrarCategoria('meias')">Meias</button>
+  <button onclick="mostrarCategoria('sapatos')">Sapatos</button>
+</nav>
+
+<section id="conteudo"></section>
+
+<div id="carrinho" class="carrinho">
+  <h2>Seu Carrinho</h2>
+  <div id="listaCarrinho"></div>
+  <p id="total">Total: R$ 0.00</p>
+  <button onclick="fecharCarrinho()">Fechar</button>
+</div>
+
+</body>
+</html>

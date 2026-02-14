@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body onload="verificarLogin()">
+
+<header>
+  <h1>Painel Admin</h1>
+  <button onclick="logout()">Sair</button>
+</header>
+
+<section class="admin-container">
+  <h2>Adicionar Produto</h2>
+  <input type="text" id="nomeProduto" placeholder="Nome">
+  <input type="number" id="precoProduto" placeholder="Preço">
+  <select id="categoriaProduto">
+    <option value="blusas">Blusas</option>
+    <option value="casacos">Casacos</option>
+    <option value="bones">Bonés</option>
+    <option value="meias">Meias</option>
+    <option value="sapatos">Sapatos</option>
+  </select>
+  <button onclick="adicionarProduto()">Adicionar</button>
+
+  <h3>Produtos Cadastrados</h3>
+  <div id="listaAdmin"></div>
+</section>
+
+</body>
+</html>
